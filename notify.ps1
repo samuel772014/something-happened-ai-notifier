@@ -417,7 +417,8 @@ function Set-Seen($hostId) {
     $row = $script:rows | Where-Object HostId -eq $hostId | Select-Object -First 1
     if (-not $row -or -not $row.Unread) { return }
     $script:seen[$hostId] = $row.Stamp
-    [IO.File]::WriteAllText($seenFile, ($script:seen | ConvertTo-Json), $utf8)
+    # 寫不進去(唯讀資料夾、防毒攔截)時只保留在記憶體,不中斷開啟 session
+    try { [IO.File]::WriteAllText($seenFile, ($script:seen | ConvertTo-Json), $utf8) } catch { }
 }
 function Open-Session($hostId) {
     if (-not $hostId) { return }

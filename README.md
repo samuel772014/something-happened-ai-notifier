@@ -66,6 +66,7 @@ A tiny Windows notifier for Claude Code desktop sessions. Unofficial, not affili
 powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\notify.ps1 -Dump
 ```
 
+- **已讀狀態重開後消失**：`seen.json` 寫不進去（資料夾唯讀或被防毒軟體攔截），把資料夾移到別處或在防毒軟體中放行。
 - **沒有系統氣泡**：檢查 Windows 的通知與「請勿打擾」設定。
 - **啟動後沒反應**：可能已經有一個視窗在執行。否則執行 `powershell -NoProfile -ExecutionPolicy RemoteSigned -STA -File .\notify.ps1` 查看錯誤訊息。
 - **出現亂碼或語法錯誤**：`notify.ps1` 必須是 UTF-8 with BOM 編碼。
