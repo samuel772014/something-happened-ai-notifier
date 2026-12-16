@@ -526,7 +526,12 @@ $timer.Add_Tick({
         try { Update-Sessions; Set-Position }
         catch { $banner.Text = "錯誤：$($_.Exception.Message)" }
     })
-$form.Add_Shown({ $list.Columns[0].Width = $listHost.ClientSize.Width; [void]$list.Focus() })
+$form.Add_Shown({
+        # start.cmd 用 /min 啟動主控台，通知視窗會跟著最小化，這裡還原
+        [void][Win32]::ShowWindowAsync($form.Handle, 9)
+        $list.Columns[0].Width = $listHost.ClientSize.Width
+        [void]$list.Focus()
+    })
 $timer.Start()
 Set-Position
 [Windows.Forms.Application]::Run($form)

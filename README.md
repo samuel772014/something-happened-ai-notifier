@@ -6,28 +6,26 @@ A tiny Windows notifier for Claude Code desktop sessions. Unofficial, not affili
 
 ## 功能
 
-- 列出執行中的 session：狀態、名稱、側欄分類
+- 深色介面，列出執行中的 session：狀態、名稱、側欄分類
 - 上方顯示選取 session 的待處理問題或最後回覆
 - session 完成或需要你處理時：提示音、系統氣泡、視窗上方橘色連結
-- 完成後標記 `★`，直到你在視窗裡點過它
-- 視窗自動停在 Claude 右下角，手動拖動後固定
+- 還沒看過的 session 名稱以粗體顯示，直到你在視窗裡點過它
+- 視窗保持在最上層並停在 Claude 右下角，手動拖動後固定
 
 | 狀態 | 意思 |
 |---|---|
-| ● 需要你 | 正在等你選擇或核准 |
-| ● 待回覆 | 回覆結尾有問句 |
-| ● 待處理 | 回覆結尾有「請你…」「告訴我…」等交代 |
-| ★ 完成 | 做完了，你還沒看 |
+| 🟡 需回覆 | 正在等你選擇或核准，或回覆結尾有問句、「請你…」「告訴我…」等交代 |
+| 🔵 完成 | 做完了，你還沒看 |
 | 執行中 | 正在工作 |
 | 閒置 | 沒有偵測到待辦 |
-
-待回覆、待處理、完成在未讀時會以 `★` 開頭。
 
 | 操作 | 作用 |
 |---|---|
 | 單擊、`↑` `↓` | 選取並查看內容 |
 | 雙擊、`Enter` | 跳到該 session |
 | `Esc` | 回到 Claude |
+| 拖曳標題列 | 移動視窗 |
+| `✕` | 關閉程式 |
 
 ## 需求
 
@@ -41,21 +39,17 @@ A tiny Windows notifier for Claude Code desktop sessions. Unofficial, not affili
 git clone https://github.com/samuel772014/something-happened-ai-notifier.git
 ```
 
-```powershell
-cd something-happened-ai-notifier
-```
+然後在資料夾裡雙擊 `start.cmd`。
+
+如果是下載 ZIP 而不是 `git clone`，雙擊前先在該資料夾的 PowerShell 解除封鎖：
 
 ```powershell
-Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy RemoteSigned -STA -WindowStyle Hidden -File `"$PWD\notify.ps1`""
+Unblock-File .\notify.ps1, .\start.cmd
 ```
 
-如果是下載 ZIP 而不是 `git clone`，啟動前先解除封鎖：
+`start.cmd` 會開啟通知視窗，以及一個最小化的 PowerShell 主控台。主控台是腳本本身，請保持最小化；關掉它或關掉通知視窗都會結束程式。
 
-```powershell
-Unblock-File .\notify.ps1
-```
-
-同一時間只會開一個視窗。關閉視窗即結束。
+同一時間只會開一個通知視窗。
 
 ## 移除
 
@@ -77,7 +71,7 @@ powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\notify.ps1 -Dump
 ```
 
 - **沒有系統氣泡**：檢查 Windows 的通知與「請勿打擾」設定。
-- **啟動後沒反應**：可能已經有一個視窗在執行。
+- **啟動後沒反應**：可能已經有一個視窗在執行。否則執行 `powershell -NoProfile -ExecutionPolicy RemoteSigned -STA -File .\notify.ps1` 查看錯誤訊息。
 - **出現亂碼或語法錯誤**：`notify.ps1` 必須是 UTF-8 with BOM 編碼。
 
 ## 限制
