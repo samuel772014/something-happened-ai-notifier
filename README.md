@@ -35,17 +35,13 @@ A tiny Windows notifier for Claude Code desktop sessions. Unofficial, not affili
 
 ## 安裝與啟動
 
-```powershell
-git clone https://github.com/samuel772014/something-happened-ai-notifier.git
-```
+1. 按本頁右上方綠色的 **Code** 按鈕，選 **Download ZIP**。
+2. **解壓縮前**，在 ZIP 上按右鍵 → **內容** → 勾選下方的 **解除封鎖** → **確定**。
+3. 按右鍵 → **解壓縮全部**。
+4. 進入解壓縮後的資料夾，雙擊 `start.cmd`。
 
-然後在資料夾裡雙擊 `start.cmd`。
-
-如果是下載 ZIP 而不是 `git clone`，雙擊前先在該資料夾的 PowerShell 解除封鎖：
-
-```powershell
-Unblock-File .\notify.ps1, .\start.cmd
-```
+> 第 2 步不能省略。沒有解除封鎖時，Windows 會拒絕執行下載來的腳本，畫面上只會看到視窗一閃就消失。
+> 如果已經解壓縮了，刪掉解壓出來的資料夾，回到第 2 步重做。
 
 `start.cmd` 會開啟通知視窗，以及一個最小化的 PowerShell 主控台。主控台是腳本本身，請保持最小化；關掉它或關掉通知視窗都會結束程式。
 
